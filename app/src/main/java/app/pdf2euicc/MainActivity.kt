@@ -105,7 +105,8 @@ class MainActivity : Activity() {
             }
             else -> emptyList()
         }
-        if (uris.isNotEmpty()) processPdf(uris.first())
+        val uri = uris.firstOrNull() ?: incoming?.clipData?.getItemAt(0)?.uri
+        if (uri != null) processPdf(uri)
     }
 
     private fun choosePdf() {

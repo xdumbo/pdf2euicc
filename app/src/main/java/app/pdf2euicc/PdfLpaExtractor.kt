@@ -42,7 +42,7 @@ class PdfLpaExtractor {
                 scanner.close()
             }
         }
-        return found.toList()
+        return LpaParser.preferComplete(found)
     }
 
     companion object {
