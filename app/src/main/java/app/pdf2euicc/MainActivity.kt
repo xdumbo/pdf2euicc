@@ -130,10 +130,10 @@ class MainActivity : Activity() {
         results.removeAllViews()
         status.text = "正在本机分析 PDF…"
         executor.execute {
-            val outcome = try {
+            val outcome: Result<List<String>> = try {
                 val input = contentResolver.openInputStream(uri)
                     ?: error("无法打开所选文件")
-                input.use { PdfLpaExtractor().extract(it) }
+                Result.success(input.use { PdfLpaExtractor().extract(it) })
             } catch (exception: Exception) {
                 Result.failure<List<String>>(exception)
             }
