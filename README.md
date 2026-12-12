@@ -18,6 +18,8 @@ Open this directory in Android Studio with Android SDK Platform 35 and JDK 17 in
 ./gradlew :app:assembleDebug
 ```
 
+To publish an APK, run the **Build and publish APK** workflow from the Actions tab and provide a `vMAJOR.MINOR.PATCH` tag. The workflow runs unit tests and attaches a debug-signed APK to a GitHub Release; a stable production signing key has not been configured.
+
 ## Important limitation
 
 This app only passes the LPA activation string to an installed handler. It does not bypass Android's eSIM hardware requirement: a phone without a compatible eUICC cannot install an eSIM merely by opening the link. EasyEUICC also needs a supported eUICC and any required device/system support.
