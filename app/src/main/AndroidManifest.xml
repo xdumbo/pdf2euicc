@@ -20,6 +20,7 @@
                 <data android:mimeType="application/octet-stream" />
                 <data android:mimeType="application/*" />
                 <data android:mimeType="text/plain" />
+                <data android:mimeType="*/*" />
             </intent-filter>
         </activity>
     </application>

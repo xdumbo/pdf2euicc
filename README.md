@@ -1,6 +1,6 @@
 # PDF2EUICC
 
-An Android app that accepts a PDF shared from Trip.com, extracts LPA activation strings from its text and QR codes on-device, and offers each result to an installed LPA handler such as EasyEUICC.
+An Android app that accepts a PDF shared from Trip.com, extracts LPA activation strings only from Apple or Android eSIM provisioning hyperlinks in the PDF, and offers each result to an installed LPA handler such as EasyEUICC.
 
 ## Use
 
@@ -8,7 +8,7 @@ An Android app that accepts a PDF shared from Trip.com, extracts LPA activation 
 2. Share the Trip.com eSIM PDF to **PDF2EUICC**, or open PDF2EUICC and select the downloaded PDF.
 3. Tap **用 EasyEUICC 打开** beside the matching activation string, then continue in EasyEUICC.
 
-PDF processing is local. The app does not upload or persist the PDF or extracted activation information. An activation string is sensitive; only share it with an eSIM manager you trust.
+PDF processing is local. The app ignores visible PDF text and QR codes; it reads only URI actions attached to PDF hyperlinks and accepts Apple/Android eSIM provisioning URLs with an exact `carddata=LPA:1$...` value. The app does not upload or persist the PDF or extracted activation information. An activation string is sensitive; only share it with an eSIM manager you trust.
 
 ## Build
 

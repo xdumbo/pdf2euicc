@@ -105,7 +105,9 @@ class MainActivity : Activity() {
             }
             else -> emptyList()
         }
-        val uri = uris.firstOrNull() ?: incoming?.clipData?.getItemAt(0)?.uri
+        val uri = uris.firstOrNull()
+            ?: incoming?.clipData?.getItemAt(0)?.uri
+            ?: incoming?.data
         if (uri != null) processPdf(uri)
     }
 
@@ -144,7 +146,7 @@ class MainActivity : Activity() {
                 outcome.fold(
                     onSuccess = { links ->
                         if (links.isEmpty()) {
-                            status.text = "没有找到 LPA 激活链接。请确认这是包含 eSIM 二维码或激活信息的 PDF。"
+                            status.text = "没有找到支持的 eSIM 超链接。请确认 PDF 中包含 Apple 或 Android eSIM 激活链接。"
                         } else {
                             status.text = "找到 ${links.size} 个激活链接。选择一个交由系统打开："
                             links.forEachIndexed { index, link -> addLink(index + 1, link) }

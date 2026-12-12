@@ -71,7 +71,7 @@ class LpaParserTest {
     }
 
     @Test
-    fun prefersCompleteCodeAcrossTextAndQrResults() {
+    fun prefersCompleteCodeAcrossExtractedLinks() {
         assertEquals(
             listOf("LPA:1\$smdp.example.com\$ABC-123456"),
             LpaParser.preferComplete(
@@ -89,6 +89,75 @@ class LpaParserTest {
             listOf("LPA:1\$smdp.example.com\$ABC-123"),
             LpaParser.preferComplete(
                 listOf("LPA:1\$smdp.example.com", "LPA:1\$smdp.example.com\$ABC-123")
+            )
+        )
+    }
+
+    @Test
+    fun extractsAppleActivationUrlCardDataOnly() {
+        assertEquals(
+            listOf("LPA:1\$global.toprsp.com\$5B43D24E6BC84467B741EA6A8852C430"),
+            LpaParser.fromActivationUrl(
+                "https://esimsetup.apple.com/esim_qrcode_provisioning?carddata=" +
+                    "LPA:1\$global.toprsp.com\$5B43D24E6BC84467B741EA6A8852C430"
+            )
+        )
+    }
+
+    @Test
+    fun extractsAndroidActivationUrlCardDataOnly() {
+        assertEquals(
+            listOf("LPA:1\$global.toprsp.com\$5B43D24E6BC84467B741EA6A8852C430"),
+            LpaParser.fromActivationUrl(
+                "https://esimsetup.android.com/esim_qrcode_provisioning/?carddata=" +
+                    "LPA:1\$global.toprsp.com\$5B43D24E6BC84467B741EA6A8852C430"
+            )
+        )
+    }
+
+    @Test
+    fun extractsUrlEncodedCardData() {
+        assertEquals(
+            listOf("LPA:1\$global.toprsp.com\$CODE-123"),
+            LpaParser.fromActivationUrl(
+                "https://esimsetup.android.com/esim_qrcode_provisioning/" +
+                    "?carddata=LPA%3A1%24global.toprsp.com%24CODE-123"
+            )
+        )
+    }
+
+    @Test
+    fun rejectsNonEsimUrlsAndExtraTextAroundCardData() {
+        assertEquals(
+            emptyList<String>(),
+            LpaParser.fromActivationUrl(
+                "https://example.com/esim_qrcode_provisioning?carddata=" +
+                    "LPA:1\$global.toprsp.com\$CODE-123"
+            )
+        )
+        assertEquals(
+            emptyList<String>(),
+            LpaParser.fromActivationUrl(
+                "https://esimsetup.apple.com/esim_qrcode_provisioning?carddata=" +
+                    "Here is LPA:1\$global.toprsp.com\$CODE-123"
+            )
+        )
+    }
+
+    @Test
+    fun rejectsNonHttpsAndUnexpectedProvisioningPath() {
+        assertEquals(
+            emptyList<String>(),
+            LpaParser.fromActivationUrl(
+                "http://esimsetup.apple.com/esim_qrcode_provisioning?carddata=" +
+                    "LPA:1\$global.toprsp.com\$CODE-123"
+            )
+        )
+        assertEquals(
+            emptyList<String>(),
+            LpaParser.fromActivationUrl(
+                "https://esimsetup.apple.com/other?carddata=" +
+                    "LPA:1\$global.toprsp.com\$CODE-123"
             )
         )
     }
